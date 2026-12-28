@@ -43,6 +43,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if (BuildConfig.DEBUG) WebView.setWebContentsDebuggingEnabled(true); // yalnızca otomatik deneme için
         web = new WebView(this);
         web.setBackgroundColor(Color.rgb(11, 16, 38));
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -105,6 +106,7 @@ public class MainActivity extends Activity {
                     OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::geri);
         }
         web.addJavascriptInterface(new Giris(), "AndroidGiris");
+        Reklam.kur(this, web);
         web.loadUrl(ADRES);
     }
 

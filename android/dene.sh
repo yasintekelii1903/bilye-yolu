@@ -1,10 +1,12 @@
 #!/bin/bash
 # Paketi sanal telefona kurar, açar, ekran görüntüsü ve günlük alır
 mkdir -p deneme
+# reklam dalında yalnızca reklamlı paket denenir
+if [ "$1" = reklam ]; then pip install -q websocket-client --break-system-packages || pip install -q websocket-client; python3 android/reklam_dene.py; exit 0; fi
 P=com.bilyeyolu.marblepath
 g(){ adb exec-out screencap -p > deneme/$1.png; }
 adb shell settings put secure immersive_mode_confirmations confirmed
-adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+adb install -r android/app/build/outputs/apk/deneme/debug/app-deneme-debug.apk
 adb logcat -c
 adb shell svc wifi disable; adb shell svc data disable
 adb shell am start -W -n $P/.MainActivity

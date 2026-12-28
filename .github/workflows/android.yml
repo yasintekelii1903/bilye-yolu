@@ -2,7 +2,7 @@ name: Android test paketi
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, reklam]
     paths: ['android/**', 'index.html', '.github/workflows/android.yml']
 permissions:
   contents: write
@@ -23,7 +23,9 @@ jobs:
         run: |
           [ -f android/test.keystore ] || keytool -genkeypair -keystore android/test.keystore -storepass android -keypass android \
             -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-      - run: gradle --no-daemon assembleDebug lintDebug bundleRelease
+      - run: |
+          set -o pipefail
+          gradle --no-daemon assembleDenemeDebug assembleMagazaDebug lintMagazaDebug bundleMagazaRelease 2>&1 | tee ../derleme.log
         working-directory: android
       - name: Sanal telefonu hızlandır
         run: |
@@ -38,13 +40,17 @@ jobs:
           arch: x86_64
           profile: pixel_7
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: bash android/dene.sh
+          script: bash android/dene.sh ${{ github.ref_name }}
       - name: Sonucu test-paketi dalına koy
+        if: always()
+        env: { DAL: "${{ github.ref_name == 'main' && 'test-paketi' || 'play-paketi' }}" }
         run: |
-          mkdir -p cikti && cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/bundle/release/app-release.aab cikti/
-          cp android/app/build/reports/lint-results-debug.txt cikti/ || true
+          mkdir -p cikti && cp derleme.log cikti/
+          cp android/app/build/outputs/apk/deneme/debug/app-deneme-debug.apk cikti/app-debug.apk || true
+          cp android/app/build/outputs/apk/magaza/debug/app-magaza-debug.apk android/app/build/outputs/bundle/magazaRelease/app-magaza-release.aab cikti/ || true
+          cp android/app/build/reports/lint-results-magazaDebug.txt cikti/ || true
           cp -r deneme cikti/ || true
-          cd cikti && git init -q -b test-paketi
+          cd cikti && git init -q -b $DAL
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "Test paketi ${{ github.sha }}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" test-paketi
