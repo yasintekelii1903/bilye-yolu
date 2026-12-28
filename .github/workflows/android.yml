@@ -53,4 +53,4 @@ jobs:
           cd cikti && git init -q -b $DAL
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "Test paketi ${{ github.sha }}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" test-paketi
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$DAL"
