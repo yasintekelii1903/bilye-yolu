@@ -11,6 +11,7 @@ android {
     }
     // Dil seçimi oyunun içinde de yapıldığı için iki dil de pakette kalsın
     bundle { language { enableSplit = false } }
+    signingConfigs { debug { storeFile rootProject.file('test.keystore'); storePassword 'android'; keyAlias 'androiddebugkey'; keyPassword 'android' } }
     lint { abortOnError false }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }

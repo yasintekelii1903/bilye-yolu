@@ -18,7 +18,11 @@ jobs:
         with: { gradle-version: '8.13' }
       # Test imzası depoda durmaz; aynı kalsın ki yeni sürüm eskisinin üstüne kurulsun
       - uses: actions/cache@v4
-        with: { path: ~/.android/debug.keystore, key: test-imzasi-v1 }
+        with: { path: android/test.keystore, key: test-imzasi-v2 }
+      - name: Test imzası yoksa oluştur
+        run: |
+          [ -f android/test.keystore ] || keytool -genkeypair -keystore android/test.keystore -storepass android -keypass android \
+            -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - run: gradle --no-daemon assembleDebug lintDebug bundleRelease
         working-directory: android
       - name: Sanal telefonu hızlandır
