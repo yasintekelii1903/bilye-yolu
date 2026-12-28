@@ -6,8 +6,8 @@ android {
         applicationId 'com.bilyeyolu.marblepath'
         minSdk 26
         targetSdk 36
-        versionCode 9
-        versionName '1.3.0'
+        versionCode 10
+        versionName '1.3.1'
     }
     // Dil seçimi oyunun içinde de yapıldığı için iki dil de pakette kalsın
     bundle { language { enableSplit = false } }
