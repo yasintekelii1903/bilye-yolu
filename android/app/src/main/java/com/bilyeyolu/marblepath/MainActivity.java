@@ -118,7 +118,7 @@ public class MainActivity extends Activity {
         try {
             GetCredentialRequest istek = new GetCredentialRequest.Builder()
                     .addCredentialOption(new GetSignInWithGoogleOption.Builder(GOOGLE_KIMLIK).build()).build();
-            CredentialManager.create(this).getCredentialAsync(this, istek, null, getMainExecutor(),
+            CredentialManager.create(this).getCredentialAsync(this, istek, null, this::runOnUiThread,
                     new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
                         @Override
                         public void onResult(GetCredentialResponse r) {
@@ -131,7 +131,7 @@ public class MainActivity extends Activity {
 
                         @Override
                         public void onError(GetCredentialException e) {
-                            girisSonucu("", e.getType().replaceAll(".*\\.", "") + " " + e.getMessage());
+                            girisSonucu("", e.getClass().getSimpleName() + " " + e.getMessage());
                         }
                     });
         } catch (Exception e) { girisSonucu("", e.toString()); }
