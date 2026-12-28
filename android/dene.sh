@@ -8,7 +8,7 @@ adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb logcat -c
 adb shell svc wifi disable; adb shell svc data disable
 adb shell am start -W -n $P/.MainActivity
-sleep 40; g 1-acilis
+sleep 3; g 0a-yukleme; sleep 3; g 0b-yukleme; sleep 40; g 1-acilis
 adb shell input tap 540 1563; sleep 12; g 1b-misafir
 adb shell input text Test; sleep 2; g 2-klavye
 adb shell input keyevent 66; sleep 5; g 3-menu
