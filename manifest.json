@@ -1,7 +1,7 @@
 {
  "name": "Bilye Yolu",
  "short_name": "Bilye Yolu",
- "description": "Bilyeyi platformda yuvarla, 150 leveli bitir.",
+ "description": "Bilyeyi yuvarla, engelleri aş, elmasları topla, yeni dünyalar aç.",
  "id": "./",
  "start_url": "./",
  "scope": "./",
