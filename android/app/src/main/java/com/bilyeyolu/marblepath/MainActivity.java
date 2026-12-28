@@ -10,18 +10,32 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.window.OnBackInvokedDispatcher;
+import androidx.credentials.Credential;
+import androidx.credentials.CredentialManager;
+import androidx.credentials.CredentialManagerCallback;
+import androidx.credentials.CustomCredential;
+import androidx.credentials.GetCredentialRequest;
+import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.exceptions.GetCredentialException;
 import androidx.webkit.WebViewAssetLoader;
 import androidx.webkit.WebViewClientCompat;
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
+import org.json.JSONObject;
 
-/** Oyunu paketin içindeki dosyalardan açar; internet yalnızca sıralama ve yedek için kullanılır. */
+/** Oyunu paketin içindeki dosyalardan açar; internet yalnızca giriş, sıralama ve kayıt için kullanılır. */
 public class MainActivity extends Activity {
     private static final String ADRES = "https://appassets.androidplatform.net/assets/index.html";
+    // Herkese açık istemci kimliği (gizli anahtar değildir)
+    private static final String GOOGLE_KIMLIK =
+            "372397866165-s4ebuej2cavch38od817jiufpijvhqlm.apps.googleusercontent.com";
     private WebView web;
     private int ust, alt;
 
@@ -90,7 +104,42 @@ public class MainActivity extends Activity {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                     OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::geri);
         }
+        web.addJavascriptInterface(new Giris(), "AndroidGiris");
         web.loadUrl(ADRES);
+    }
+
+    /** Oyundaki "Google ile giriş yap" düğmesi telefonun hesap seçme ekranını açar. */
+    private class Giris {
+        @JavascriptInterface
+        public void giris() { runOnUiThread(MainActivity.this::googleGiris); }
+    }
+
+    private void googleGiris() {
+        try {
+            GetCredentialRequest istek = new GetCredentialRequest.Builder()
+                    .addCredentialOption(new GetSignInWithGoogleOption.Builder(GOOGLE_KIMLIK).build()).build();
+            CredentialManager.create(this).getCredentialAsync(this, istek, null, getMainExecutor(),
+                    new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+                        @Override
+                        public void onResult(GetCredentialResponse r) {
+                            try {
+                                Credential c = r.getCredential();
+                                if (!(c instanceof CustomCredential)) throw new Exception("type");
+                                girisSonucu(GoogleIdTokenCredential.createFrom(c.getData()).getIdToken(), "");
+                            } catch (Exception e) { girisSonucu("", "token: " + e.getMessage()); }
+                        }
+
+                        @Override
+                        public void onError(GetCredentialException e) {
+                            girisSonucu("", e.getType().replaceAll(".*\\.", "") + " " + e.getMessage());
+                        }
+                    });
+        } catch (Exception e) { girisSonucu("", e.toString()); }
+    }
+
+    private void girisSonucu(String jeton, String hata) {
+        web.evaluateJavascript("window.__giris&&window.__giris(" + JSONObject.quote(jeton) + ","
+                + JSONObject.quote(hata) + ")", null);
     }
 
     /** Çentik payını sayfaya bildirir (eski WebView sürümleri bunu kendisi vermiyor). */

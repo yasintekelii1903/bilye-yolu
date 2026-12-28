@@ -9,6 +9,7 @@ adb logcat -c
 adb shell svc wifi disable; adb shell svc data disable
 adb shell am start -W -n $P/.MainActivity
 sleep 40; g 1-acilis
+adb shell input tap 540 1465; sleep 4; g 1b-misafir
 adb shell input tap 540 1155; sleep 3; adb shell input text Test; sleep 2; g 2-klavye
 adb shell input keyevent 66; sleep 5; g 3-menu
 adb shell input keyevent 4; sleep 8; g 4-cikis
@@ -19,5 +20,9 @@ adb shell input tap 540 1700; sleep 4
 adb shell input swipe 540 1900 540 1300 600; sleep 2; g 6-oyun
 adb shell input keyevent 4; sleep 4; g 7-durak
 adb shell pidof $P >> deneme/pid.txt
+# Google düğmesi (sanal telefonda hesap yok; hesap ekranı ya da uyarı görünmeli)
+adb shell svc wifi enable; adb shell svc data enable
+adb shell pm clear $P; adb shell am start -W -n $P/.MainActivity; sleep 30
+adb shell input tap 540 1291; sleep 12; g 8-google
 adb logcat -d > deneme/log.txt
 exit 0

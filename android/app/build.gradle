@@ -6,8 +6,8 @@ android {
         applicationId 'com.bilyeyolu.marblepath'
         minSdk 26
         targetSdk 36
-        versionCode 3
-        versionName '1.1.0'
+        versionCode 4
+        versionName '1.2.0'
     }
     // Dil seçimi oyunun içinde de yapıldığı için iki dil de pakette kalsın
     bundle { language { enableSplit = false } }
@@ -22,4 +22,10 @@ def oyun = tasks.register('oyunDosyalari', Copy) {
 }
 android.sourceSets.main.assets.srcDirs = [layout.buildDirectory.dir('oyun').get().asFile]
 tasks.named('preBuild') { dependsOn oyun }
-dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    // Google ile giriş
+    implementation 'androidx.credentials:credentials:1.5.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+}
