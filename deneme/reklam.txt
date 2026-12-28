@@ -1,0 +1,12 @@
+kopru object
+kayit 1
+once {"elmas":3,"gs":9}
+reklam ekrani com.bilyeyolu.marblepath/.MainActivity
+kapandi True
+odulden sonra {"elmas":3,"gs":9} Şu an gösterilecek reklam yok. Biraz sonra tekrar dene.
+gecis oncesi {"elmas":3,"gs":10}
+reklam ekrani com.bilyeyolu.marblepath/.MainActivity
+kapandi True
+gecisten sonra {"elmas":3,"gs":10} oyun gorunur True
+surec 2518
+cokme 0
