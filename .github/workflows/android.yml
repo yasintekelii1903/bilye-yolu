@@ -2,7 +2,7 @@ name: Android test paketi
 on:
   workflow_dispatch:
   push:
-    branches: [main, android-test]
+    branches: [main]
     paths: ['android/**', 'index.html', '.github/workflows/android.yml']
 permissions:
   contents: write
