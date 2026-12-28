@@ -25,7 +25,7 @@ jobs:
             -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - run: |
           set -o pipefail
-          gradle --no-daemon assembleDenemeDebug assembleMagazaDebug lintMagazaDebug bundleMagazaRelease 2>&1 | tee ../derleme.log
+          gradle --no-daemon ${{ github.ref_name == 'reklam' && '-PgercekKimlik' || '' }} assembleDenemeDebug assembleMagazaDebug lintMagazaDebug bundleMagazaRelease 2>&1 | tee ../derleme.log
         working-directory: android
       - name: Sanal telefonu hızlandır
         run: |
