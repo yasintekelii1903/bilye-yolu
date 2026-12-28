@@ -9,8 +9,8 @@ adb logcat -c
 adb shell svc wifi disable; adb shell svc data disable
 adb shell am start -W -n $P/.MainActivity
 sleep 40; g 1-acilis
-adb shell input tap 540 1563; sleep 4; g 1b-misafir
-adb shell input tap 540 1218; sleep 3; adb shell input text Test; sleep 2; g 2-klavye
+adb shell input tap 540 1563; sleep 12; g 1b-misafir
+adb shell input text Test; sleep 2; g 2-klavye
 adb shell input keyevent 66; sleep 5; g 3-menu
 adb shell input keyevent 4; sleep 8; g 4-cikis
 adb shell dumpsys activity activities | grep -m3 -E "ResumedActivity" > deneme/pid.txt
