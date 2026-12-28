@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.bilyeyolu.marblepath'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.bilyeyolu.marblepath'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+    // Dil seçimi oyunun içinde de yapıldığı için iki dil de pakette kalsın
+    bundle { language { enableSplit = false } }
+    lint { abortOnError false }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+// Oyun dosyaları tek yerde (depo kökü) durur, derlerken pakete kopyalanır
+def oyun = tasks.register('oyunDosyalari', Copy) {
+    from(rootProject.file('..')) { include 'index.html', 'icon-192.png', 'icon-512.png', 'manifest.json' }
+    into layout.buildDirectory.dir('oyun')
+}
+android.sourceSets.main.assets.srcDirs = [layout.buildDirectory.dir('oyun').get().asFile]
+tasks.named('preBuild') { dependsOn oyun }
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
