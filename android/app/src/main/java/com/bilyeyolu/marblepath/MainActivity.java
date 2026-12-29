@@ -106,8 +106,15 @@ public class MainActivity extends Activity {
                     OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::geri);
         }
         web.addJavascriptInterface(new Giris(), "AndroidGiris");
+        web.addJavascriptInterface(new Cikis(), "AndroidCikis");
         Reklam.kur(this, web);
         web.loadUrl(ADRES);
+    }
+
+    /** Durdurma menüsündeki "Oyundan çık" düğmesi. Oyun arka planda kalır, geri gelince kaldığı yerden sürer. */
+    private class Cikis {
+        @JavascriptInterface
+        public void cik() { runOnUiThread(() -> moveTaskToBack(true)); }
     }
 
     /** Oyundaki "Google ile giriş yap" düğmesi telefonun hesap seçme ekranını açar. */
