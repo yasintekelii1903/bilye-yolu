@@ -37,6 +37,7 @@ public class MainActivity extends Activity {
     private static final String GOOGLE_KIMLIK =
             "372397866165-s4ebuej2cavch38od817jiufpijvhqlm.apps.googleusercontent.com";
     private WebView web;
+    private Guncelle guncelle;
     private int ust, alt;
 
     @Override
@@ -107,6 +108,7 @@ public class MainActivity extends Activity {
         }
         web.addJavascriptInterface(new Giris(), "AndroidGiris");
         web.addJavascriptInterface(new Cikis(), "AndroidCikis");
+        guncelle = new Guncelle(this, web);
         Reklam.kur(this, web);
         web.loadUrl(ADRES);
     }
@@ -195,7 +197,14 @@ public class MainActivity extends Activity {
     protected void onPause() { web.onPause(); super.onPause(); }
 
     @Override
-    protected void onResume() { super.onResume(); web.onResume(); }
+    protected void onResume() { super.onResume(); web.onResume(); guncelle.devam(); }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    protected void onActivityResult(int istek, int kod, Intent veri) {
+        super.onActivityResult(istek, kod, veri);
+        if (istek == Guncelle.ISTEK) guncelle.sonuc(kod);
+    }
 
     @Override
     protected void onDestroy() { web.destroy(); super.onDestroy(); }
